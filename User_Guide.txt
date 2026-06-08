@@ -1,0 +1,80 @@
+========================================================================
+                      WHATSAPP BULK SENDER - USER MANUAL
+========================================================================
+
+Welcome to the WhatsApp Bulk Campaign Manager & Sender application. 
+This application has been successfully packaged as a standalone 
+executable that you can run on any Windows laptop without installing 
+Python, Git, or Node.js.
+
+========================================================================
+1. WHAT IS BUNDLED IN YOUR DOWNLOAD
+========================================================================
+- WhatsAppBulkSender.exe: The desktop graphical application.
+- whatsapp_session/     : Persistent folder containing your login 
+                          credentials (so you don't have to scan the 
+                          QR code every time you open the app).
+- node_service.log      : Backend status logs (for troubleshooting).
+
+========================================================================
+2. STEP-BY-STEP OPERATION GUIDE
+========================================================================
+
+STEP 1: LAUNCH THE APP
+----------------------
+Double-click "WhatsAppBulkSender.exe" inside the extracted folder.
+The premium Indigo-themed interface will launch.
+
+STEP 2: LINK YOUR WHATSAPP ACCOUNT
+----------------------------------
+1. Wait 5-10 seconds for the WhatsApp Microservice to start in the background.
+2. A QR code will display in the left sidebar.
+3. Open WhatsApp on your phone -> tap Menu/Settings -> "Linked Devices".
+4. Tap "Link a Device" and scan the QR code displayed in the app.
+5. The sidebar status dot will turn Green and display "Connected".
+
+STEP 3: LOAD CONTACTS FROM EXCEL
+--------------------------------
+1. Under "1. Campaign Setup", click "Browse File" next to the Excel Source path.
+2. Choose your Excel spreadsheet (.xlsx or .xls).
+3. If your Excel sheet does NOT have a header row (meaning the first row 
+   is actual numbers and names), check the box "Excel sheet has NO header row".
+   The app will automatically check this if it detects phone numbers on row 1.
+4. Select the columns mapping for "Phone Column" and "Name Column".
+   The app will attempt to automatically map them based on keywords.
+
+STEP 4: WRITE MESSAGE TEMPLATE
+-------------------------------
+1. Write your template in the textbox.
+2. You can personalize messages using placeholders in curly braces:
+   Example: "Hello {Name}, your pending invoice is {InvoiceNo}."
+   The variables will be replaced dynamically from each row in your Excel sheet.
+
+STEP 5: ATTACH IMAGES AND DOCUMENTS (OPTIONAL)
+---------------------------------------------
+1. If you want to attach a photo: check "Attach PNG Image" and select a PNG.
+2. If you want to attach a PDF document: check "Attach PDF Document" and select a PDF.
+   The app will send these attachments sequentially to each recipient.
+
+STEP 6: ADJUST SAFETY DELAYS (CRITICAL TO PREVENT BANS)
+-------------------------------------------------------
+- Min/Max Delay: Recommended 8 to 15 seconds.
+- Batch Size   : Cooldown trigger (e.g., pause after 50 messages).
+- Cooldown     : Duration of pause (e.g., 120 seconds).
+
+STEP 7: RUN THE CAMPAIGN & MONITOR
+----------------------------------
+1. Go to the "2. Dashboard & Progress" tab.
+2. Click "Start Campaign".
+3. Track the live logs showing status, delivery timestamp, and errors.
+4. Click "Pause" or "Stop" at any time.
+5. Once completed, click "Export Status Logs" to save the campaign report.
+
+========================================================================
+3. SECURITY GUIDELINES (AVOID WHATSAPP BANS)
+========================================================================
+1. Warm up new phone numbers by sending small quantities first (e.g. 20/day).
+2. Avoid sending identical text payloads (always use the {Name} variable to 
+   ensure each message body is unique).
+3. Keep the randomized send delay above 8-15 seconds.
+========================================================================

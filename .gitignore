@@ -1,0 +1,36 @@
+# Python files
+__pycache__/
+*.py[cod]
+*$py.class
+python_app/build/
+python_app/dist/
+.venv/
+venv/
+ENV/
+env/
+
+# Node.js files
+node_modules/
+whatsapp_service/node_modules/
+whatsapp_service/auth_info/
+whatsapp_service/node_service.log
+whatsapp_service/node_service.log.old
+
+# Generated executables and logs
+python_app/node_service.log
+python_app/whatsapp_session/
+whatsapp_session/
+node_service.log
+
+# Zipped archive files
+*.zip
+*.tar.gz
+*.rar
+
+# Environment files
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
