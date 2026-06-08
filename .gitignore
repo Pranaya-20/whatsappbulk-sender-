@@ -3,7 +3,8 @@ __pycache__/
 *.py[cod]
 *$py.class
 python_app/build/
-python_app/dist/
+# dist is included so the standalone app can be pushed
+# python_app/dist/
 .venv/
 venv/
 ENV/
